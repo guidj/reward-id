@@ -1,0 +1,5 @@
+# Versions the shipped results were produced with (Python 3.12.3).
+# Pin these to reproduce results/*.json bit for bit.
+numpy==2.5.4
+matplotlib==3.11.2
+numba==0.68.1   # optional: about 100x faster; results are identical without it

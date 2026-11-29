@@ -1,0 +1,22 @@
+[project]
+name = "reward-id"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Guilherme", email = "guilherme@dsv.su.se" },
+    { name = "Ali", email = "beikmohammadi@dsv.su.se" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numba==0.68.1",
+    "numpy==2.5.4",
+]
+
+[project.scripts]
+reward-id = "reward_id:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

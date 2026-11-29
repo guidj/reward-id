@@ -32,14 +32,17 @@ States are 0-based throughout.
 ## Quick start
 
 ```
-pip install -r requirements.txt      # numba is optional
+uv sync                              # .venv with the package and its locked dependencies
+source .venv/bin/activate            # or prefix the commands below with: uv run
 python -m reward_id                  # tests, four experiments, figures, numbers (~3 min with numba)
-python -m reward_id --quick           # smoke test, 10x fewer repetitions, written to results_quick/
+python -m reward_id --quick          # smoke test, 10x fewer repetitions, written to results_quick/
 ```
 
 Individual stages: `python -m reward_id --only tests,exp1,exp2,exp3,exp4,figures,numbers`
 (any subset), or the `make` targets `test`, `experiments`, `figures`, `numbers`,
-`verify`. The pipeline is simulation -> `results/*.json` -> figures
+`verify`. The console script `reward-id`, installed with the package, runs the same
+interface, and `pip install .` works without uv (the same versions are pinned in
+`pyproject.toml`). The pipeline is simulation -> `results/*.json` -> figures
 (`figures/*.pdf`) and LaTeX macros (`results/numbers.tex`, `results/table_exp3.tex`);
 no exported number is typed by hand.
 
@@ -142,13 +145,15 @@ checked in exact arithmetic:
 ## Checking that you get the same results
 
 ```
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate
 python -m reward_id.verify           # or: make verify   (~2.5 min with numba)
 ```
 
 This re-runs all four experiments into `results_verify/` and compares them with the
-shipped `results/`. With the pinned versions the integer results (identification times,
-ranks) match exactly and the LaTeX macros are byte-for-byte identical. With other NumPy
+shipped `results/`. With the versions pinned in `pyproject.toml` the integer results
+(identification times, ranks) match exactly and the LaTeX macros are byte-for-byte
+identical. With other NumPy
 versions or another CPU/BLAS, floating-point entries may differ in the last digits,
 which the script reports as "numerically equal". NumPy does not promise identical random
 streams across versions, so if a file is reported as different, install the pinned

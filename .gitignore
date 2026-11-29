@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Scratch outputs of the quick run and the reproduction check
+results_quick/
+figures_quick/
+results_verify/

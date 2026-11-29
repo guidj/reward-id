@@ -9,21 +9,22 @@ stationary distribution) we record, per run,
            needed to visit every state.
 
 Any identification requires m >= n windows and requires every state to have been
-visited, so m_star >= max(n, ceil(t_cov / tau)) on every trajectory
-(Proposition 2).  For the co-occurrence chain, Proposition 3 gives the further
-bound P(m_star <= m) <= 2 m d_x for every tau.  We compare m_star with these lower
-bounds and with the three sufficient numbers of windows (a)-(c) of Theorem 2,
-each minimised over the free parameter t >= T (delta = 0.05).
+visited, so m_star >= max(n, ceil(t_cov / tau)) on every trajectory.  For the
+co-occurrence chain the further bound P(m_star <= m) <= 2 m d_x holds for every tau,
+where x is the state with the unique successor z, so m_star exceeds 1/(4 d_x) in more
+than half of the runs.  We compare m_star with these lower bounds and with the three
+sufficient numbers of windows (a)-(c) of `reward_id.finite_sample_bounds`, each
+minimised over the free parameter t >= T (delta = 0.05).
 """
 import argparse
 
 import numpy as np
 
-import idsim as ids
+import reward_id as ids
 
 TAUS = [1, 2, 4, 8, 16, 32, 64]
 DELTA = 0.05
-T_EXTRA = 2000          # Theorem 2 is minimised over t in [T, T + T_EXTRA]
+T_EXTRA = 2000          # each bound is minimised over t in [T, T + T_EXTRA]
 COOC_EPS = 0.01
 
 
@@ -52,13 +53,13 @@ def run(runs: int = 5000):
         if key.startswith("cooc"):
             x = n - 2
             entry["d_x"] = float(d[x])
-            entry["prop3_floor"] = float(1.0 / (4.0 * d[x]))      # P(m_star <= floor) <= 1/2
+            entry["cooc_floor"] = float(1.0 / (4.0 * d[x]))      # P(m_star <= floor) <= 1/2
         for ti, tau in enumerate(TAUS):
             rng = ids.seed_sequence(ids.SEED, 3, ci, ti)
             m, cov = ids.identification_times(P, tau, runs, rng, init=d)
             assert (m > 0).all() and (cov > 0).all()
             lb = np.maximum(n, np.ceil(cov / tau)).astype(np.int64)
-            assert (m >= lb).all()                                  # Proposition 2, every run
+            assert (m >= lb).all()                                  # m_star >= max(n, ceil(t_cov/tau)), every run
             ratio = m / lb
             b = ids.finite_sample_bounds(P, tau, DELTA, profile=profile)
             for k in ("a", "b", "c"):                               # the optimum is inside the range
@@ -75,8 +76,8 @@ def run(runs: int = 5000):
                 fraction_equal_n=float((m == n).mean()),
                 bound_holds_fraction=float((np.log10(m) <= b["log10_bound_best"]).mean()),
             )
-            if "prop3_floor" in entry:
-                c["fraction_above_prop3_floor"] = float((m > entry["prop3_floor"]).mean())
+            if "cooc_floor" in entry:
+                c["fraction_above_cooc_floor"] = float((m > entry["cooc_floor"]).mean())
             entry["configs"][str(tau)] = c
             print(f"[exp3] {key:9s} tau={tau:2d}: m* median {c['mstar_quantiles']['q50']:7.0f} "
                   f"95% {c['mstar_quantiles']['q95']:7.0f} | lower bound median {c['lower_bound_quantiles']['q50']:6.0f} "

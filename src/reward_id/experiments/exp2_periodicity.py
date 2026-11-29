@@ -2,7 +2,7 @@
 
 (a) Deterministic ring with n states and a fixed window length tau: the rank of the
     visit-count vectors equals n / gcd(tau, n), so the reward is identifiable iff
-    gcd(tau, n) = 1 (Corollary 3 with p = n and L = {tau}).
+    gcd(tau, n) = 1.
 (b) Mixed lengths on the 6-ring: lengths 2 and 3 fail individually, but i.i.d.
     lengths drawn from {2, 3} identify the reward (gcd(6, 2, 3) = 1).
 (c) Lazy ring (self-loop probability eps): the chain is ergodic, so every fixed
@@ -14,7 +14,7 @@ import math
 
 import numpy as np
 
-import idsim as ids
+import reward_id as ids
 
 N_RING = 6
 TAUS = [2, 3, 4, 5, 6, 7]

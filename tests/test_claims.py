@@ -1,17 +1,14 @@
-"""Machine checks of the mathematical claims made in the paper.
+"""Machine checks of the mathematical claims this package relies on.
 
 Run with `python tests/test_claims.py` (or `pytest tests`).  Every test is
 deterministic (fixed seeds).  Exact claims are checked with exact arithmetic.
 """
 import itertools
 import math
-import os
-import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import idsim as ids  # noqa: E402
+import reward_id as ids
 
 mp = np.linalg.matrix_power
 
@@ -56,7 +53,7 @@ def test_rank_routines_agree():
             assert ids.rank_mod(V[:m]) == ids.rank_exact(V[:m].tolist())
 
 
-def test_example1_ring_rank_is_n_over_gcd():
+def test_ring_rank_is_n_over_gcd():
     """Deterministic ring, fixed window length: rank = n / gcd(tau, n) (exact)."""
     for n in range(2, 13):
         for tau in range(1, 13):
@@ -73,8 +70,8 @@ def test_example1_ring_rank_is_n_over_gcd():
             assert len(starts) == n // g  # only n/g states ever start a window
 
 
-def test_proposition1_counterexample():
-    P = ids.prop1_chain(0.5)
+def test_failure_chain_counterexample():
+    P = ids.failure_chain(0.5)
     rng = np.random.default_rng(1)
     for _ in range(200):
         V, starts, _ = ids.windows_rule(P, 400, rng, ids.RULE_STATE, tau_state=[1, 2, 1],
@@ -89,8 +86,13 @@ def test_proposition1_counterexample():
 
 
 def test_window_recurrence_is_not_necessary():
-    """Variant of Proposition 1: state 3 never starts a window, yet rank 3."""
-    P = ids.prop1_variant(0.5)
+    """A chain where state 2 never starts a window, yet the vectors span R^3.
+
+    State 1 of `failure_chain_variant` moves to 0 or 2, so windows of the state rule
+    tau = (1, 2, 1) include e_0 + e_1 as well as e_1 + e_2, while the window-start
+    matrix R stays reducible.
+    """
+    P = ids.failure_chain_variant(0.5)
     rng = np.random.default_rng(2)
     for _ in range(200):
         V, starts, _ = ids.windows_rule(P, 400, rng, ids.RULE_STATE, tau_state=[1, 2, 1],
@@ -102,8 +104,13 @@ def test_window_recurrence_is_not_necessary():
     assert not ids.is_irreducible(R)
 
 
-def test_key_lemma_spanning():
-    """Lemma 2: pairs whose window-start graph is strongly connected give full rank."""
+def test_strongly_connected_rule_spans():
+    """Strongly connected window-start graph implies full rank.
+
+    For a state-dependent rule, if the matrix whose row i is the sum of P^{tau(i)}[i]
+    over the lengths offered at state i is irreducible, the achievable visit-count
+    vectors span R^n.
+    """
     rng = np.random.default_rng(3)
     checked = no_single_selection = 0
     for _ in range(6000):
@@ -160,7 +167,7 @@ def test_mixed_lengths_on_six_ring():
 
 
 def test_gcd_criterion_for_iid_lengths():
-    """Corollary 3: identifiable iff gcd({p} U L) = 1, on random periodic chains."""
+    """On a chain of period p with i.i.d. lengths from L: identifiable iff gcd({p} U L) = 1."""
     rng = np.random.default_rng(6)
     supports = [[1], [2], [3], [4], [6], [2, 3], [2, 4], [3, 6], [4, 6], [2, 5], [3, 4], [6, 4, 3]]
     n_id = n_not = 0
@@ -187,8 +194,9 @@ def test_gcd_criterion_for_iid_lengths():
 
 
 def test_randomised_windows_restore_identifiability():
-    """Corollary 4 on Proposition 1's chain: forced unit windows with probability 0.1."""
-    P = ids.prop1_chain(0.5)
+    """A failing state rule becomes identifiable when each window is forced to length 1
+    with probability 0.1 (`failure_chain`, tau = (1, 2, 1))."""
+    P = ids.failure_chain(0.5)
     rng = np.random.default_rng(7)
     for _ in range(200):
         V, starts, _ = ids.windows_rule(P, 2000, rng, ids.RULE_RANDOMISED, tau_state=[1, 2, 1],
@@ -274,7 +282,7 @@ def test_expected_counts_and_rank_increment_inequality():
 
 
 def test_lower_bound_and_finite_sample_guarantee():
-    """m_star >= max(n, ceil(t_cov / tau)) always; the theorem's bounds hold empirically."""
+    """m_star >= max(n, ceil(t_cov / tau)) always; the sufficient-window bounds hold empirically."""
     rng = np.random.default_rng(11)
     P = ids.sparse_chain(8, rng)
     for tau in (1, 3, 7):
@@ -292,10 +300,10 @@ def test_lower_bound_and_finite_sample_guarantee():
                             assert (m > 10 ** b[key] + 1e-9).mean() <= 0.05
 
 
-def test_theorem1_under_random_adaptive_rules():
-    """Theorem 1 for history-dependent rules: the length of a window is a random
-    function of the start state and of a three-valued memory.  Whenever every state
-    keeps starting windows, the vectors of the recurring windows span R^n."""
+def test_history_dependent_rules_span():
+    """History-dependent rules: the length of a window is a random function of the start
+    state and of a three-valued memory.  Whenever every state keeps starting windows,
+    the vectors of the recurring windows span R^n."""
     rng = np.random.default_rng(12)
     hypothesis_holds = hypothesis_fails = 0
     for _ in range(150):
@@ -334,8 +342,8 @@ def test_theorem1_under_random_adaptive_rules():
     assert hypothesis_holds > 30 and hypothesis_fails > 5
 
 
-def test_lower_tail_lemma():
-    """Lemma 4 for independent Bernoulli variables, against the exact binomial tail."""
+def test_lower_tail_of_bernoulli_sum():
+    """Lower tail of a sum of independent Bernoulli variables, against the exact binomial tail."""
     for B in (1, 2, 5, 17, 60, 200):
         for kappa in (0.01, 0.07, 0.3, 0.5, 0.9, 1.0):
             pmf = [math.comb(B, j) * kappa ** j * (1 - kappa) ** (B - j) for j in range(B + 1)]
@@ -345,9 +353,9 @@ def test_lower_tail_lemma():
                     assert cdf[k] <= math.exp(-(B * kappa - k) ** 2 / (2 * B * kappa)) + 1e-12
 
 
-def test_corollary2_state_rules():
-    """Corollary 2: with tau_j = tau(S_{t_j}), every state keeps starting windows
-    iff R (rows of P^{tau(i)}) is irreducible; then the reward is identified."""
+def test_state_rule_keeps_every_state_starting():
+    """With tau_j = tau(S_{t_j}), every state keeps starting windows iff the window-start
+    matrix R (row i = P^{tau(i)}[i]) is irreducible; then the reward is identified."""
     rng = np.random.default_rng(13)
     n_irr = n_red = 0
     for trial in range(200):
@@ -377,9 +385,9 @@ def test_corollary2_state_rules():
     assert n_irr > 20 and n_red > 20
 
 
-def test_corollary4_random_chains():
-    """Corollary 4: a state rule whose window-start matrix is reducible, repaired by
-    forcing a fixed length with probability eps, on random ergodic chains."""
+def test_forced_length_repairs_random_chains():
+    """A state rule whose window-start matrix is reducible becomes identifiable when a
+    fixed length is forced with probability eps, on random ergodic chains."""
     rng = np.random.default_rng(14)
     done = 0
     while done < 40:
@@ -404,15 +412,16 @@ def test_corollary4_random_chains():
 
 
 def test_rank_increment_probability_per_block():
-    """Proof of Theorem 2(b), (c): for every proper subspace V spanned by achievable
-    visit-count vectors, a test window leaves V with probability at least kappa_t
-    (block start at any state, t in {T, T+1, T+3}), and a window started at a fixed
-    state with tau >= 2t+1 leaves V with probability at least p_t p_min (exact)."""
+    """Bounds (b) and (c) of the sufficient-window count: for every proper subspace V
+    spanned by achievable visit-count vectors, a test window leaves V with probability
+    at least kappa_t (block start at any state, t in {T, T+1, T+3}), and a window
+    started at a fixed state with tau >= 2t+1 leaves V with probability at least
+    p_t p_min (exact)."""
     rng = np.random.default_rng(15)
     checked = 0
     chains = [_random_stochastic(3, 0.75, rng) for _ in range(25)]
-    chains += [ids.lazy_ring(3, 0.01), ids.lazy_ring(4, 0.05), ids.prop1_chain(0.5),
-               ids.prop1_variant(0.3), ids.path_walk(4), np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.5, 0.5, 0.0]])]
+    chains += [ids.lazy_ring(3, 0.01), ids.lazy_ring(4, 0.05), ids.failure_chain(0.5),
+               ids.failure_chain_variant(0.3), ids.path_walk(4), np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.5, 0.5, 0.0]])]
     for P in chains:
         n = len(P)
         T = ids.primitivity_exponent(P)
@@ -459,9 +468,10 @@ def _ring_family(n, fam):
     return Gamma, np.array(rows)
 
 
-def test_key_lemma_on_rings():
-    """Lemma 2 on deterministic rings (all eigenvalues on the unit circle), in exact
-    arithmetic: exhaustive for n <= 3 with lengths 1..5, sampled for n = 4..8."""
+def test_strongly_connected_rule_on_rings():
+    """Strongly connected window-start graph implies full rank, on deterministic rings
+    (all eigenvalues on the unit circle), in exact arithmetic: exhaustive for n <= 3
+    with lengths 1..5, sampled for n = 4..8."""
     subsets = [c for r in range(1, 6) for c in itertools.combinations(range(1, 6), r)]
     connected = 0
     for n in (2, 3):
@@ -482,7 +492,7 @@ def test_key_lemma_on_rings():
 
 
 def test_gcd_criterion_on_rings():
-    """Corollary 3 on rings with n = 2..8 states and every set of at most three
+    """The gcd criterion on rings with n = 2..8 states and every set of at most three
     lengths from 1..7 (441 cases): identifiable iff gcd(n, lengths) = 1."""
     rng = np.random.default_rng(17)
     cases = 0
@@ -509,14 +519,14 @@ def _hyperplane_normals(vectors, n):
     return list(out.values())
 
 
-def test_window_lemma_every_direction():
-    """Lemma 5, exact: a window started t >= T steps after any state sees every
-    direction u != 0 with probability >= p_t max{p_min, 1/(tau ||M_tau^-1||)}; a window
-    started at a fixed state with tau >= 2t+1 sees it with probability >= p_t p_min.
-    Also checks the structural step K <= T-1 used in the proof."""
+def test_every_direction_is_visible():
+    """Every direction is visible, exact: a window started t >= T steps after any state
+    sees every direction u != 0 with probability >= p_t max{p_min, 1/(tau ||M_tau^-1||)};
+    a window started at a fixed state with tau >= 2t+1 sees it with probability at least
+    p_t p_min.  Also checks the structural step K <= T-1 used in the proof."""
     rng = np.random.default_rng(18)
     chains = [_random_stochastic(3, 0.6, rng) for _ in range(10)] + [_random_stochastic(4, 0.5, rng) for _ in range(4)]
-    chains += [ids.prop1_chain(0.5), ids.prop1_variant(0.3), ids.lazy_ring(3, 0.02), ids.path_walk(4),
+    chains += [ids.failure_chain(0.5), ids.failure_chain_variant(0.3), ids.lazy_ring(3, 0.02), ids.path_walk(4),
                np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.5, 0.5, 0.0]]), ids.cooccurrence_chain(4, 0.2)]
     checked = 0
     for P in chains:
@@ -556,10 +566,9 @@ def test_window_lemma_every_direction():
     assert checked > 3000
 
 
-def test_cooccurrence_proposition():
-    """Proposition 3 on co-occurrence chains: v_z - v_x = 1{window starts at z}
-    - 1{window ends at x} for every window, and P(m_star <= m) <= 2 m d_x for every tau
-    (stationary start)."""
+def test_cooccurrence_chain():
+    """Co-occurrence chains: v_z - v_x = 1{window starts at z} - 1{window ends at x} for
+    every window, and P(m_star <= m) <= 2 m d_x for every tau (stationary start)."""
     rng = np.random.default_rng(19)
     for n, eps in ((6, 0.2), (8, 0.05)):
         P = ids.cooccurrence_chain(n, eps)

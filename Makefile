@@ -3,28 +3,29 @@ PY ?= python3
 .PHONY: all quick test experiments figures numbers verify paper clean
 
 all:            ## tests + experiments + figures + numbers (about three minutes with numba)
-	$(PY) run_all.py
+	$(PY) -m reward_id
 
 quick:          ## smoke test with ten times fewer repetitions (writes to results_quick/)
-	$(PY) run_all.py --quick
+	$(PY) -m reward_id --quick
 
 test:           ## machine checks of the mathematical claims
-	$(PY) tests/test_claims.py
+	$(PY) -m reward_id --only tests
 
 experiments:    ## run the four experiments, write results/*.json
-	$(PY) run_all.py --only exp1,exp2,exp3,exp4
+	$(PY) -m reward_id --only exp1,exp2,exp3,exp4
 
 figures:        ## results/*.json -> figures/*.pdf
-	$(PY) make_figures.py
+	$(PY) -m reward_id.figures
 
 numbers:        ## results/*.json -> results/numbers.tex, results/table_exp3.tex
-	$(PY) make_numbers.py
+	$(PY) -m reward_id.numbers
 
 verify:         ## re-run everything into results_verify/ and compare with results/
-	$(PY) verify_reproduction.py
+	$(PY) -m reward_id.verify
 
-paper:          ## compile ../main_revised.tex (needs the figures and numbers above)
+paper:          ## compile the paper, which lives outside this tree (../main_revised.tex)
 	cd .. && pdflatex main_revised && bibtex main_revised && pdflatex main_revised && pdflatex main_revised
 
 clean:
-	rm -rf __pycache__ tests/__pycache__ results_quick figures_quick results_verify
+	rm -rf results_quick figures_quick results_verify
+	find . -name __pycache__ -prune -exec rm -rf {} +

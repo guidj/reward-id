@@ -1,13 +1,13 @@
 [project]
 name = "reward-id"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reward identification from windowed observations of a Markov reward process"
 readme = "README.md"
 authors = [
     { name = "Guilherme", email = "guilherme@dsv.su.se" },
     { name = "Ali", email = "beikmohammadi@dsv.su.se" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     "matplotlib==3.11.2",
     "numba==0.68.1",
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-reward-id = "reward_id:main"
+reward-id = "reward_id.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

@@ -1,6 +1,6 @@
-"""Regenerate the paper figures from the JSON results (no simulation here).
+"""Regenerate the figures from the JSON results (no simulation here).
 
-    python make_figures.py        # writes figures/fig_exp{1,2,3,4}.pdf
+    python -m reward_id.figures    # writes figures/fig_exp{1,2,3,4}.pdf
 """
 import os
 
@@ -12,7 +12,7 @@ import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
 
-import idsim as ids  # noqa: E402
+from . import io  # noqa: E402
 
 # Okabe-Ito palette (colour-blind safe); line styles and markers also differ.
 BLUE, ORANGE, GREEN, RED, PURPLE, SKY, BLACK, GREY = (
@@ -32,8 +32,8 @@ plt.rcParams.update({
 
 
 def _save(fig, name):
-    os.makedirs(ids.FIGURES_DIR, exist_ok=True)
-    path = os.path.join(ids.FIGURES_DIR, name)
+    os.makedirs(io.FIGURES_DIR, exist_ok=True)
+    path = os.path.join(io.FIGURES_DIR, name)
     fig.savefig(path)
     fig.savefig(path.replace(".pdf", ".png"), dpi=220)
     plt.close(fig)
@@ -46,9 +46,9 @@ def _panel_label(ax, text):
 
 # ----------------------------------------------------------------------------
 def fig_exp1():
-    R = ids.load_json("exp1_failure_repair.json")
+    R = io.load_json("exp1_failure_repair.json")
     grid = np.array(R["grid"])
-    style = {"adversarial": (RED, "-", "state rule of Prop. 1"),
+    style = {"adversarial": (RED, "-", r"state rule $\tau=(1,2,1)$"),
              "randomised": (ORANGE, "--", "same rule + 10% forced unit windows"),
              "iid": (BLUE, "-.", r"i.i.d. lengths, uniform on $\{1,2\}$"),
              "fixed": (GREEN, ":", r"fixed length $\tau=2$")}
@@ -58,7 +58,7 @@ def fig_exp1():
         y = np.maximum(np.array(R["rules"][key]["err_median_grid"]), 1e-16)
         ax.step(grid, y, where="post", color=col, ls=ls, label=lab, lw=1.5 if key == "fixed" else 1.2)
     ax.axhline(R["plateau_theory"], color=GREY, lw=0.6, ls=(0, (1, 2)))
-    ax.text(grid[-1], R["plateau_theory"] * 2.2, r"$|r_2-r_3|/\sqrt{2}$", ha="right", va="bottom", fontsize=7, color=GREY)
+    ax.text(grid[-1], R["plateau_theory"] * 2.2, r"$|r_1-r_2|/\sqrt{2}$", ha="right", va="bottom", fontsize=7, color=GREY)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_ylim(1e-17, 1e3)
@@ -84,7 +84,7 @@ def fig_exp1():
 
 # ----------------------------------------------------------------------------
 def fig_exp2():
-    R = ids.load_json("exp2_periodicity.json")
+    R = io.load_json("exp2_periodicity.json")
     fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH, 2.3), gridspec_kw=dict(width_ratios=[1.12, 1, 1]))
     # (a) rank deficiency on deterministic rings
     ax = axes[0]
@@ -150,7 +150,7 @@ def fig_exp2():
 
 # ----------------------------------------------------------------------------
 def fig_exp3():
-    R = ids.load_json("exp3_identification_time.json")
+    R = io.load_json("exp3_identification_time.json")
     taus = R["taus"]
     C = R["chains"]
 
@@ -175,12 +175,12 @@ def fig_exp3():
         ax.plot(taus, [q(key, t, "q50") for t in taus], color=col, marker=mk, label=lab)
         ax.plot(taus, [q(key, t, "q50", "lower_bound_quantiles") for t in taus], color=col,
                 ls=(0, (2, 1.5)), lw=0.9)
-    floor = C["cooc20"]["prop3_floor"]
+    floor = C["cooc20"]["cooc_floor"]
     ax.axhline(floor, color=RED, lw=0.7, ls=(0, (1, 1.5)))
-    ax.text(taus[-1], floor * 0.78, r"Prop. 3: $1/(4d_x)$", color=RED, fontsize=6.6, ha="right", va="top")
+    ax.text(taus[-1], floor * 0.78, r"$1/(4d_x)$ floor", color=RED, fontsize=6.6, ha="right", va="top")
     ax.axhline(20, color=GREY, lw=0.6, ls=(0, (1, 2)))
     ax.text(1.0, 20 * 0.86, "$m=n$", fontsize=7, color=GREY, va="top")
-    ax.plot([], [], color=GREY, ls=(0, (2, 1.5)), lw=0.9, label="lower bound (8)")
+    ax.plot([], [], color=GREY, ls=(0, (2, 1.5)), lw=0.9, label=r"$\max(n,\lceil t_{\mathrm{cov}}/\tau\rceil)$")
     ax.set_yscale("log")
     ax.set_ylim(9, 2.5e4)
     logaxis2(ax)
@@ -194,7 +194,7 @@ def fig_exp3():
         ax.plot(taus, [q(key, t, "q50", "lower_bound_quantiles") for t in taus], color=col,
                 ls=(0, (2, 1.5)), lw=0.9)
         ax.axhline(n, color=col, lw=0.5, ls=(0, (1, 2)))
-    ax.plot([], [], color=GREY, ls=(0, (2, 1.5)), lw=0.9, label="lower bound (8)")
+    ax.plot([], [], color=GREY, ls=(0, (2, 1.5)), lw=0.9, label=r"$\max(n,\lceil t_{\mathrm{cov}}/\tau\rceil)$")
     ax.set_yscale("log")
     logaxis2(ax)
     ax.set_ylabel(r"median $m_\star$")
@@ -209,8 +209,8 @@ def fig_exp3():
                        for t in taus], color=col, marker="s", ls="-")
         ax.plot(taus, [q(key, t, "q95") for t in taus], color=col, marker="o", ls=":")
         ax.plot([], [], color=col, lw=4, label=lab)
-    ax.plot([], [], color=GREY, ls="--", lw=1.0, label="Thm. 2, bound (a)")
-    ax.plot([], [], color=GREY, marker="s", ls="-", label="Thm. 2, best of (b), (c)")
+    ax.plot([], [], color=GREY, ls="--", lw=1.0, label="sufficient windows, bound (a)")
+    ax.plot([], [], color=GREY, marker="s", ls="-", label="best of bounds (b), (c)")
     ax.plot([], [], color=GREY, marker="o", ls=":", label=r"observed 95% quantile")
     ax.set_yscale("log")
     ax.set_ylim(5, 1e13)
@@ -239,7 +239,7 @@ def fig_exp3():
 
 # ----------------------------------------------------------------------------
 def fig_exp4():
-    R = ids.load_json("exp4_noise.json")
+    R = io.load_json("exp4_noise.json")
     fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH, 2.15))
     ax = axes[0]
     for tau, col, mk in ((1, BLUE, "o"), (4, ORANGE, "s"), (16, GREEN, "^")):

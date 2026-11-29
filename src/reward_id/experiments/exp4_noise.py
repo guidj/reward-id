@@ -7,7 +7,7 @@ are m = N / tau windows, and least squares has (to first order)
     E || r_hat - r ||^2  ~  tau sigma^2 tr(G_tau^{-1}) / m  =  tau^2 sigma^2 tr(G_tau^{-1}) / N,
 
 where G_tau = E[v v^T] is the second-moment matrix of a stationary window, for
-which the paper gives the closed form
+which a closed form is available:
     G_tau = tau D + sum_{k=1}^{tau-1} (tau - k) (D P^k + (P^k)^T D),   D = diag(d).
 
 (a) The closed form is compared with a Monte-Carlo estimate of G_tau.
@@ -19,7 +19,7 @@ import argparse
 
 import numpy as np
 
-import idsim as ids
+import reward_id as ids
 
 N_STATES = 10
 SIGMA = 0.1

@@ -1,24 +1,24 @@
 """Re-run all experiments and compare them with the shipped results.
 
-    python verify_reproduction.py
+    python -m reward_id.verify
 
 Writes to results_verify/ (the shipped results/ are never touched) and reports,
 for every result file, one of
   IDENTICAL       same content (the `meta` block with library versions is ignored)
   NUMERICALLY EQUAL  integers identical, floats equal to 1e-9 relative tolerance
   DIFFERENT       with the first differing entries listed
-and whether the LaTeX numbers used by the paper are byte-for-byte the same.
-Exit code 0 means the paper's numbers and table are reproduced exactly.
+and whether the exported LaTeX numbers are byte-for-byte the same.
+Exit code 0 means the exported numbers and table are reproduced exactly.
 """
 import json
 import math
 import os
 import sys
 
-import idsim as ids
+from . import io
 
-SHIPPED = os.path.join(ids.HERE, "results")
-VERIFY = os.path.join(ids.HERE, "results_verify")
+SHIPPED = os.path.join(io.ROOT, "results")
+VERIFY = os.path.join(io.ROOT, "results_verify")
 FILES = ["exp1_failure_repair.json", "exp2_periodicity.json", "exp3_identification_time.json", "exp4_noise.json"]
 
 
@@ -47,15 +47,17 @@ def diff(a, b, path="", tol=0.0, out=None):
 
 
 def main():
-    import exp1_failure_repair, exp2_periodicity, exp3_identification_time, exp4_noise, make_numbers
+    from . import numbers
+    from .experiments import exp1_failure_repair, exp2_periodicity
+    from .experiments import exp3_identification_time, exp4_noise
 
-    shipped_meta = ids.load_json(FILES[0])["meta"]
+    shipped_meta = io.load_json(FILES[0])["meta"]
     print("shipped results were produced with:", {k: shipped_meta.get(k) for k in ("python", "numpy", "numba_version")})
-    print("this machine:                      ", {k: ids.meta().get(k) for k in ("python", "numpy", "numba_version")})
-    ids.RESULTS_DIR = VERIFY
+    print("this machine:                      ", {k: io.meta().get(k) for k in ("python", "numpy", "numba_version")})
+    io.RESULTS_DIR = VERIFY
     for mod in (exp1_failure_repair, exp2_periodicity, exp3_identification_time, exp4_noise):
         mod.run()
-    make_numbers.main()
+    numbers.main()
     ok = True
     print()
     for name in FILES:
@@ -73,8 +75,8 @@ def main():
     for name in ("numbers.tex", "table_exp3.tex"):
         same = open(os.path.join(SHIPPED, name)).read() == open(os.path.join(VERIFY, name)).read()
         ok &= same
-        print(f"{'IDENTICAL' if same else 'DIFFERENT':18s} {name}   (numbers quoted in the paper)")
-    print("\nRESULT:", "the paper's numbers are reproduced exactly." if ok else "the paper's numbers are NOT reproduced.")
+        print(f"{'IDENTICAL' if same else 'DIFFERENT':18s} {name}   (exported LaTeX numbers)")
+    print("\nRESULT:", "the exported numbers are reproduced exactly." if ok else "the exported numbers are NOT reproduced.")
     return 0 if ok else 1
 
 

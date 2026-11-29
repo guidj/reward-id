@@ -1,11 +1,16 @@
-"""Experiment 1 - failure and repair on the chain of Proposition 1.
+"""Experiment 1 - failure and repair on an ergodic three-state chain.
 
-Four window rules on the same ergodic three-state chain:
-  adversarial : tau_j = tau(S_{t_j}) with tau = (1, 2, 1)       (Proposition 1)
+Four window rules on the same chain, P = [[rho, 1-rho, 0], [0, 0, 1], [1, 0, 0]] with
+rho = 0.5 (state 0 self-loops, 0 -> 1 -> 2 -> 0), observed through visit-count vectors:
+
+  adversarial : tau_j = tau(S_{t_j}) with tau = (1, 2, 1).  Only e_0 and e_1 + e_2
+                arise, so the rank stays at 2, the window starts never reach state 2,
+                and the error plateaus at the distance from r to span{e_0, e_1+e_2}.
   randomised  : the same rule, but each window is forced to length 1 with
-                probability 0.1, independently of everything else (Corollary 4)
-  iid         : tau_j i.i.d. uniform on {1, 2}, independent of the chain (Corollaries 1, 3)
-  fixed       : tau_j = 2                                         (Corollaries 1, 3)
+                probability 0.1, independently of everything else; every state then
+                starts windows and the reward is identified exactly.
+  iid         : tau_j i.i.d. uniform on {1, 2}, independent of the chain; identified.
+  fixed       : tau_j = 2; identified.
 
 For each run we record the windows at which the rank of the visit-count vectors
 increases and the error of the minimum-norm least-squares estimate, which is the
@@ -15,13 +20,13 @@ import argparse
 
 import numpy as np
 
-import idsim as ids
+import reward_id as ids
 
 RHO = 0.5
 R_TRUE = np.array([1.0, -2.0, 3.0])
 HORIZON = 1000
 RULES = [
-    ("adversarial", r"state rule $\tau(1,2,3)=(1,2,1)$", dict(mode=ids.RULE_STATE, tau_state=[1, 2, 1])),
+    ("adversarial", r"state rule $\tau(0,1,2)=(1,2,1)$", dict(mode=ids.RULE_STATE, tau_state=[1, 2, 1])),
     ("randomised", r"same rule, 10\% forced unit windows",
      dict(mode=ids.RULE_RANDOMISED, tau_state=[1, 2, 1], eps=0.1, l0=1)),
     ("iid", r"i.i.d. uniform on $\{1,2\}$", dict(mode=ids.RULE_IID, support=[1, 2])),
@@ -37,7 +42,7 @@ def projection_error(rows, r):
 
 
 def run(runs: int = 5000):
-    P = ids.prop1_chain(RHO)
+    P = ids.failure_chain(RHO)
     C = ids.cumulative(P)
     n = 3
     grid = np.unique(np.round(np.logspace(0, np.log10(HORIZON), 60)).astype(int))

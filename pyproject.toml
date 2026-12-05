@@ -9,6 +9,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "jupyterlab>=4.6.6",
     "matplotlib==3.11.2",
     "numba==0.68.1",
     "numpy==2.5.4",
@@ -20,3 +21,13 @@ reward-id = "reward_id.cli:main"
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "ipython>=9.19.1",
+]
+
+[[tool.uv.index]]
+url = "https://artifactory.spotify.net/artifactory/api/pypi/pypi/simple/"
+default = true

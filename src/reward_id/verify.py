@@ -1,8 +1,8 @@
-"""Re-run all experiments and compare them with the shipped results.
+"""Re-run all experiments and compare them with the saved results.
 
     python -m reward_id.verify
 
-Writes to results_verify/ (the shipped results/ are never touched) and reports,
+Writes to results_verify/ (the saved results/ are never touched) and reports,
 for every result file, one of
   IDENTICAL       same content (the `meta` block with library versions is ignored)
   NUMERICALLY EQUAL  integers identical, floats equal to 1e-9 relative tolerance
@@ -17,7 +17,7 @@ import sys
 
 from . import io
 
-SHIPPED = os.path.join(io.ROOT, "results")
+SAVED = os.path.join(io.ROOT, "results")
 VERIFY = os.path.join(io.ROOT, "results_verify")
 FILES = ["exp1_failure_repair.json", "exp2_periodicity.json", "exp3_identification_time.json", "exp4_noise.json"]
 
@@ -51,8 +51,8 @@ def main():
     from .experiments import exp1_failure_repair, exp2_periodicity
     from .experiments import exp3_identification_time, exp4_noise
 
-    shipped_meta = io.load_json(FILES[0])["meta"]
-    print("shipped results were produced with:", {k: shipped_meta.get(k) for k in ("python", "numpy", "numba_version")})
+    saved_meta = io.load_json(FILES[0])["meta"]
+    print("saved results were produced with:", {k: saved_meta.get(k) for k in ("python", "numpy", "numba_version")})
     print("this machine:                      ", {k: io.meta().get(k) for k in ("python", "numpy", "numba_version")})
     io.RESULTS_DIR = VERIFY
     for mod in (exp1_failure_repair, exp2_periodicity, exp3_identification_time, exp4_noise):
@@ -61,7 +61,7 @@ def main():
     ok = True
     print()
     for name in FILES:
-        a = json.load(open(os.path.join(SHIPPED, name)))
+        a = json.load(open(os.path.join(SAVED, name)))
         b = json.load(open(os.path.join(VERIFY, name)))
         a.pop("meta", None), b.pop("meta", None)
         if not diff(a, b):
@@ -73,7 +73,7 @@ def main():
             for line in diff(a, b, tol=1e-9):
                 print("     ", line)
     for name in ("numbers.tex", "table_exp3.tex"):
-        same = open(os.path.join(SHIPPED, name)).read() == open(os.path.join(VERIFY, name)).read()
+        same = open(os.path.join(SAVED, name)).read() == open(os.path.join(VERIFY, name)).read()
         ok &= same
         print(f"{'IDENTICAL' if same else 'DIFFERENT':18s} {name}   (exported LaTeX numbers)")
     print("\nRESULT:", "the exported numbers are reproduced exactly." if ok else "the exported numbers are NOT reproduced.")

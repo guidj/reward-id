@@ -20,7 +20,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     todo = set(filter(None, args.only.split(","))) or {"tests", "exp1", "exp2", "exp3", "exp4", "figures", "numbers"}
     runs = {k: (max(v // 10, 50) if args.quick else v) for k, v in FULL.items()}
-    if args.quick:  # never overwrite the shipped results
+    if args.quick:  # never overwrite the saved results
         io.RESULTS_DIR = io.ROOT / "results_quick"
         io.FIGURES_DIR = io.ROOT / "figures_quick"
     print(f"numba available: {HAVE_NUMBA}; results -> {io.RESULTS_DIR}")

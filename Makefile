@@ -26,6 +26,10 @@ verify:         ## re-run everything into results_verify/ and compare with resul
 paper:          ## compile the paper, which lives outside this tree (../main_revised.tex)
 	cd .. && pdflatex main_revised && bibtex main_revised && pdflatex main_revised && pdflatex main_revised
 
+
+pip-sync:
+	uv sync --default-index https://pypi.org/simple
+
 clean:
 	rm -rf results_quick figures_quick results_verify
 	find . -name __pycache__ -prune -exec rm -rf {} +

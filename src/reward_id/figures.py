@@ -35,7 +35,7 @@ def _save(fig, name):
     os.makedirs(io.FIGURES_DIR, exist_ok=True)
     path = os.path.join(io.FIGURES_DIR, name)
     fig.savefig(path)
-    fig.savefig(path.replace(".pdf", ".png"), dpi=220)
+    fig.savefig(path.replace(".pdf", ".png"), dpi=300)
     plt.close(fig)
     print("wrote", path)
 

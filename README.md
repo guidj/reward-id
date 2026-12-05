@@ -60,7 +60,7 @@ no exported number is typed by hand.
 | `src/reward_id/cli.py` | `python -m reward_id`, with `--quick` and `--only` |
 | `src/reward_id/figures.py` | JSON -> `figures/fig_exp{1,2,3,4}.pdf` and `.png` previews |
 | `src/reward_id/numbers.py` | JSON -> `results/numbers.tex`, `results/table_exp3.tex`; asserts the qualitative claims before writing |
-| `src/reward_id/verify.py` | re-runs everything and compares with the shipped results |
+| `src/reward_id/verify.py` | re-runs everything and compares with the saved results |
 | `src/reward_id/experiments/exp{1..4}_*.py` | the four studies, each with `run(runs)` and a `--runs` flag |
 | `tests/test_claims.py` | 22 machine checks of the claims below |
 
@@ -69,14 +69,20 @@ gives `ids.failure_chain`, `ids.rank_exact`, `ids.windows_rule`, and so on.
 
 ## Experiments and what they show
 
-1. **Failure and repair.** On the three-state chain $0 \to 1 \to 2 \to 0$ with a
+The notebooks below include tables and plots from the saved JSON. To execute them
+locally, run `uv sync --locked`, then `uv pip install jupyterlab` and
+`.venv/bin/jupyter lab notebooks/` from the repository root. Select the Python 3
+kernel from the project environment. Running all cells reads the results without
+rerunning the simulations.
+
+1. **[Failure and repair](notebooks/x01-failure-repair.ipynb).** On the three-state chain $0 \to 1 \to 2 \to 0$ with a
    self-loop at 0 (probability 1/2), the state rule $\tau = (1,2,1)$ makes a window
    started at 0 equal $e_0$ and a window started at 1 equal $e_1 + e_2$. The rank stays
    at 2 in all 5,000 runs, state 2 never starts a window, and the least-squares error
    plateaus at $|r_1 - r_2|/\sqrt{2} = 3.54$. Forcing 10% of the windows to unit length
    (independently of the chain), i.i.d. lengths uniform on $\{1,2\}$, and a fixed length
    $\tau = 2$ all recover $r$ exactly; the medians are 21, 3 and 3 windows.
-2. **Periodicity.** On the deterministic $n$-ring with a fixed window length $\tau$ the
+2. **[Periodicity](notebooks/x02-periodicity.ipynb).** On the deterministic $n$-ring with a fixed window length $\tau$ the
    rank is $n/\gcd(\tau, n)$ in all 132 cases tested ($n, \tau \le 12$), so 79 of them
    identify the reward, exactly when $\gcd(\tau, n) = 1$. Lengths $\{2,3\}$ drawn i.i.d.
    identify the 6-ring (rank 6, median 9 windows) although neither length does alone and
@@ -84,7 +90,7 @@ gives `ids.failure_chain`, `ids.rank_exact`, `ids.windows_rule`, and so on.
    the lazy ring the identification time grows like $\varepsilon^{-0.92}$ to
    $\varepsilon^{-0.99}$ exactly when $\gcd(\tau, n) > 1$, and is proportional to
    $\|M_\tau^{-1}\|_\infty$ (ratio 1.4 to 4.8 across runs).
-3. **Identification time.** Six chains, $\tau \in \{1,2,4,\dots,64\}$, stationary start.
+3. **[Identification time](notebooks/x03-identification-time.ipynb).** Six chains, $\tau \in \{1,2,4,\dots,64\}$, stationary start.
    For five chains $m_\star$ decreases roughly like $1/\tau$ towards its floor $n$ and
    stays within a factor 1.36 of the lower bound
    $\max(n, \lceil t_{\mathrm{cov}}/\tau\rceil)$ on average (95th percentile 2.85). The
@@ -93,7 +99,7 @@ gives `ids.failure_chain`, `ids.rank_exact`, `ids.windows_rule`, and so on.
    conservative by factors $10^{0.8}$ to $10^{4.3}$; count (a) grows exponentially in
    $\tau$, whereas (b) and (c) stay near 4.1 to 4.3 unless $p_{\min}$ is tiny (the dense
    chain has $p_{\min} = 6\times10^{-5}$).
-4. **Noise.** With per-step noise of standard deviation 0.1 and equal horizon, the
+4. **[Noise](notebooks/x04-noise.ipynb).** With per-step noise of standard deviation 0.1 and equal horizon, the
    prediction $\tau^2 \sigma^2 \operatorname{tr}(G_\tau^{-1})/N$ matches the mean squared
    error to within a factor 0.97 to 1.02 at large horizons, and aggregation inflates the
    error by $0.81\,\tau$. The closed form of $G_\tau$ agrees with a Monte-Carlo estimate
@@ -151,7 +157,7 @@ python -m reward_id.verify           # or: make verify   (~2.5 min with numba)
 ```
 
 This re-runs all four experiments into `results_verify/` and compares them with the
-shipped `results/`. With the versions pinned in `pyproject.toml` the integer results
+saved `results/`. With the versions pinned in `pyproject.toml` the integer results
 (identification times, ranks) match exactly and the LaTeX macros are byte-for-byte
 identical. With other NumPy
 versions or another CPU/BLAS, floating-point entries may differ in the last digits,

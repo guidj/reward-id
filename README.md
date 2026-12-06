@@ -17,13 +17,13 @@ Processes*; every statement in this repository is self-contained.
 | Symbol | Meaning |
 | --- | --- |
 | $\tau$ | window length (may depend on the window's start state) |
-| $m_\star$ | identification time: the first $m$ with $\operatorname{rank}\{v^{(j)}\}_{j\le m} = n$ |
+| $m_\star$ | identification time: the first $m$ with $\mathrm{rank}\\{v^{(j)}\\}\_{j\le m} = n$ |
 | $t_{\mathrm{cov}}$ | cover time: steps from the first window start until every state is visited |
 | $M_\tau$ | $M_\tau = \sum_{k=0}^{\tau-1} P^k$, so $M_\tau[i,k]$ counts expected visits to $k$ from $i$ |
 | $T$ | primitivity exponent: the smallest $T$ with $P^T > 0$ entrywise |
 | $p_{\min}$ | smallest positive entry of $P$ |
 | $p_t$ | $p_t = \min_{i,k} (P^t)_{ik}$ |
-| $d$ | stationary distribution, $D = \operatorname{diag}(d)$ |
+| $d$ | stationary distribution, $D = \mathrm{diag}(d)$ |
 | $G_\tau$ | $G_\tau = \mathbb{E}[v v^\top]$ for one stationary window of length $\tau$ |
 | $t$ | free parameter $\ge T$ of the sufficient-window counts, minimised over |
 
@@ -31,7 +31,7 @@ States are 0-based throughout.
 
 ## Quick start
 
-```
+```bash
 uv sync                              # .venv with the package and its locked dependencies
 source .venv/bin/activate            # or prefix the commands below with: uv run
 python -m reward_id                  # tests, four experiments, figures, numbers (~3 min with numba)
@@ -79,18 +79,18 @@ rerunning the simulations.
    self-loop at 0 (probability 1/2), the state rule $\tau = (1,2,1)$ makes a window
    started at 0 equal $e_0$ and a window started at 1 equal $e_1 + e_2$. The rank stays
    at 2 in all 5,000 runs, state 2 never starts a window, and the least-squares error
-   plateaus at $|r_1 - r_2|/\sqrt{2} = 3.54$. Forcing 10% of the windows to unit length
-   (independently of the chain), i.i.d. lengths uniform on $\{1,2\}$, and a fixed length
+   plateaus at $\lvert r_1 - r_2\rvert/\sqrt{2} = 3.54$. Forcing 10% of the windows to unit length
+   (independently of the chain), i.i.d. lengths uniform on $\\{1,2\\}$, and a fixed length
    $\tau = 2$ all recover $r$ exactly; the medians are 21, 3 and 3 windows.
 2. **[Periodicity](notebooks/x02-periodicity.ipynb).** On the deterministic $n$-ring with a fixed window length $\tau$ the
    rank is $n/\gcd(\tau, n)$ in all 132 cases tested ($n, \tau \le 12$), so 79 of them
-   identify the reward, exactly when $\gcd(\tau, n) = 1$. Lengths $\{2,3\}$ drawn i.i.d.
+   identify the reward, exactly when $\gcd(\tau, n) = 1$. Lengths $\\{2,3\\}$ drawn i.i.d.
    identify the 6-ring (rank 6, median 9 windows) although neither length does alone and
    no fixed choice of one length per state gives an irreducible window-start matrix. On
    the lazy ring the identification time grows like $\varepsilon^{-0.92}$ to
    $\varepsilon^{-0.99}$ exactly when $\gcd(\tau, n) > 1$, and is proportional to
-   $\|M_\tau^{-1}\|_\infty$ (ratio 1.4 to 4.8 across runs).
-3. **[Identification time](notebooks/x03-identification-time.ipynb).** Six chains, $\tau \in \{1,2,4,\dots,64\}$, stationary start.
+   $\\|M_\tau^{-1}\\|_\infty$ (ratio 1.4 to 4.8 across runs).
+3. **[Identification time](notebooks/x03-identification-time.ipynb).** Six chains, $\tau \in \\{1,2,4,\dots,64\\}$, stationary start.
    For five chains $m_\star$ decreases roughly like $1/\tau$ towards its floor $n$ and
    stays within a factor 1.36 of the lower bound
    $\max(n, \lceil t_{\mathrm{cov}}/\tau\rceil)$ on average (95th percentile 2.85). The
@@ -100,9 +100,9 @@ rerunning the simulations.
    $\tau$, whereas (b) and (c) stay near 4.1 to 4.3 unless $p_{\min}$ is tiny (the dense
    chain has $p_{\min} = 6\times10^{-5}$).
 4. **[Noise](notebooks/x04-noise.ipynb).** With per-step noise of standard deviation 0.1 and equal horizon, the
-   prediction $\tau^2 \sigma^2 \operatorname{tr}(G_\tau^{-1})/N$ matches the mean squared
+   prediction $\tau^2 \sigma^2 \mathrm{tr}(G_\tau^{-1})/N$ matches the mean squared
    error to within a factor 0.97 to 1.02 at large horizons, and aggregation inflates the
-   error by $0.81\,\tau$. The closed form of $G_\tau$ agrees with a Monte-Carlo estimate
+   error by $0.81\\,\tau$. The closed form of $G_\tau$ agrees with a Monte-Carlo estimate
    from 20,000 windows to within 2.1%.
 
 ## Tests
@@ -114,15 +114,15 @@ checked in exact arithmetic:
 * the three rank routines (modular, rational, floating point) agree;
 * ring rank $= n/\gcd(\tau, n)$ for $n, \tau \le 12$;
 * the failure chain: only $e_0$ and $e_1 + e_2$ are ever observed, state 2 never starts
-  a window, and the error plateau is $|r_1 - r_2|/\sqrt{2}$;
+  a window, and the error plateau is $\lvert r_1 - r_2\rvert/\sqrt{2}$;
 * the variant chain is identifiable although state 2 never starts a window;
 * an irreducible window-start matrix implies full rank, on about 1,900 random families of
   (state, length) pairs, including families in which no fixed choice of one length per
   state is irreducible;
-* rank formula $n + 1 - \#\{\text{recurrent classes}\}$ for one length per state;
+* rank formula $n + 1 - \\#\\{\text{recurrent classes}\\}$ for one length per state;
 * the same implication on deterministic rings, exhaustive for $n \le 3$ and sampled for
   $n = 4..8$;
-* mixed lengths $\{2,3\}$ on the 6-ring;
+* mixed lengths $\\{2,3\\}$ on the 6-ring;
 * the gcd criterion on rings with $n = 2..8$ and every set of at most three lengths from
   $1..7$ (441 cases);
 * the gcd criterion on 40 random periodic chains $\times$ 12 length sets (480 cases),
@@ -142,15 +142,14 @@ checked in exact arithmetic:
   (count (c));
 * the lower bound $\max(n, \lceil t_{\mathrm{cov}}/\tau\rceil)$ on every simulated run,
   and the three sufficient-window counts on chains small enough for them to be testable;
-* the co-occurrence identity $v_z - v_x = \mathbb{1}\{\text{start} = z\} -
-  \mathbb{1}\{\text{end} = x\}$ on every window, and
+* the co-occurrence identity $v_z - v_x = \mathbb{1}\\{\text{start} = z\\} - \mathbb{1}\\{\text{end} = x\\}$ on every window, and
   $\mathbb{P}(m_\star \le 1/(4 d_x)) \le 1/2$ for several window lengths;
 * the lower tail bound $\mathbb{P}(\sum X_i \le \lambda \mu) \le \exp(-\mu \delta^2/2)$
   for independent Bernoulli variables, against the exact binomial tail.
 
 ## Checking that you get the same results
 
-```
+```bash
 uv sync
 source .venv/bin/activate
 python -m reward_id.verify           # or: make verify   (~2.5 min with numba)

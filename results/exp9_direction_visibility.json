@@ -1,0 +1,30 @@
+{
+ "chains_tested": 11,
+ "meta": {
+  "numba": true,
+  "numba_version": "0.68.1",
+  "numpy": "2.5.4",
+  "prime": 2147483647,
+  "python": "3.13.15",
+  "runs": 2000,
+  "seed": 20261114
+ },
+ "sample_results": [
+  {
+   "K_less_than_T": true,
+   "K_max": 0,
+   "T": 2,
+   "n": 3,
+   "p_min": 0.15487768075778324
+  },
+  {
+   "K_less_than_T": true,
+   "K_max": 0,
+   "T": 2,
+   "n": 3,
+   "p_min": 0.11264134422433457
+  }
+ ],
+ "structural_checks": 1076,
+ "visibility_checks": 45402
+}

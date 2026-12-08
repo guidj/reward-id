@@ -1,0 +1,962 @@
+{
+ "id_comparison": [
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 7.0,
+    "q95": 12.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 4.0,
+    "q75": 5.0,
+    "q95": 9.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 8.0,
+    "q50": 15.0,
+    "q75": 26.0,
+    "q95": 52.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 6.0,
+    "q50": 11.0,
+    "q75": 18.0,
+    "q95": 34.049999999999955
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 6.0,
+    "q25": 12.0,
+    "q50": 22.0,
+    "q75": 37.0,
+    "q95": 76.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 5.0,
+    "q25": 12.0,
+    "q50": 22.0,
+    "q75": 39.0,
+    "q95": 84.04999999999995
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 5
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 8.0,
+    "q25": 23.0,
+    "q50": 49.0,
+    "q75": 89.0,
+    "q95": 179.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 5.0,
+    "q25": 5.0,
+    "q50": 7.0,
+    "q75": 10.0,
+    "q95": 16.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 5
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 5.0,
+    "q50": 6.0,
+    "q75": 9.0,
+    "q95": 14.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 6.0,
+    "q95": 12.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 6.0,
+    "q50": 10.0,
+    "q75": 16.0,
+    "q95": 29.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 4.0,
+    "q75": 6.0,
+    "q95": 11.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 5.0,
+    "q25": 6.0,
+    "q50": 7.0,
+    "q75": 9.0,
+    "q95": 14.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 5.0,
+    "q25": 5.0,
+    "q50": 7.0,
+    "q75": 8.0,
+    "q95": 12.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 5
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 6.0,
+    "q50": 13.0,
+    "q75": 24.0,
+    "q95": 53.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 8.0,
+    "q50": 16.0,
+    "q75": 28.0,
+    "q95": 56.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 4.0,
+    "q75": 5.0,
+    "q95": 8.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 4.0,
+    "q75": 6.0,
+    "q95": 16.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 7.0,
+    "q95": 12.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 6.0,
+    "q95": 11.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 7.0,
+    "q50": 12.0,
+    "q75": 22.0,
+    "q95": 49.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 6.0,
+    "q95": 8.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 6.0,
+    "q25": 19.0,
+    "q50": 38.0,
+    "q75": 77.25,
+    "q95": 158.04999999999995
+   },
+   "hist_mstar_quantiles": {
+    "q05": 5.950000000000003,
+    "q25": 16.0,
+    "q50": 36.0,
+    "q75": 68.25,
+    "q95": 153.04999999999995
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 6.0,
+    "q75": 9.0,
+    "q95": 15.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 5.0,
+    "q50": 7.0,
+    "q75": 14.0,
+    "q95": 38.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 5.0,
+    "q50": 7.0,
+    "q75": 11.0,
+    "q95": 19.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 6.0,
+    "q95": 9.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 3.5,
+    "q75": 4.0,
+    "q95": 7.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 3.0,
+    "q75": 4.0,
+    "q95": 7.0499999999999545
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 4.0,
+    "q50": 6.0,
+    "q75": 10.0,
+    "q95": 19.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 5.0,
+    "q75": 9.0,
+    "q95": 22.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 7.0,
+    "q95": 11.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 4.0,
+    "q50": 5.0,
+    "q75": 8.0,
+    "q95": 14.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 5.0,
+    "q50": 7.0,
+    "q75": 11.0,
+    "q95": 21.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 5.0,
+    "q50": 9.0,
+    "q75": 19.0,
+    "q95": 45.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 6.0,
+    "q25": 15.0,
+    "q50": 26.0,
+    "q75": 45.0,
+    "q95": 82.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 8.0,
+    "q50": 17.0,
+    "q75": 34.0,
+    "q95": 70.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 4
+  },
+  {
+   "fixed_mstar_quantiles": {
+    "q05": 4.0,
+    "q25": 8.0,
+    "q50": 14.0,
+    "q75": 21.0,
+    "q95": 36.0
+   },
+   "hist_mstar_quantiles": {
+    "q05": 3.0,
+    "q25": 3.0,
+    "q50": 6.0,
+    "q75": 11.0,
+    "q95": 24.0
+   },
+   "identified_fixed": 1.0,
+   "identified_hist": 1.0,
+   "n": 3
+  }
+ ],
+ "memory_rules": {
+  "all_states_start": 103,
+  "examples": [
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 7,
+    "rank": 5
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      2,
+      2,
+      3
+     ]
+    ],
+    "n": 3,
+    "n_mem": 3,
+    "n_recurrent_pairs": 6,
+    "rank": 3
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      3
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 7,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      2,
+      2,
+      3
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 7,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      3,
+      3
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      3
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 10,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      2,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      3
+     ],
+     [
+      2,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      3,
+      1
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 10,
+    "rank": 5
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      3,
+      2
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      3
+     ],
+     [
+      1,
+      1,
+      2
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 9,
+    "rank": 5
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      3
+     ],
+     [
+      2,
+      2,
+      3
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 6,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      1,
+      3
+     ],
+     [
+      3,
+      1,
+      3
+     ],
+     [
+      3,
+      2,
+      3
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 10,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      3
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 5,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      1,
+      3
+     ],
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 7,
+    "rank": 4
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      2
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 11,
+    "rank": 5
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      2,
+      3
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      3,
+      1,
+      3
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 10,
+    "rank": 5
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      2,
+      1,
+      3
+     ],
+     [
+      3,
+      1,
+      1
+     ],
+     [
+      1,
+      3,
+      2
+     ]
+    ],
+    "n": 3,
+    "n_mem": 3,
+    "n_recurrent_pairs": 7,
+    "rank": 3
+   },
+   {
+    "all_states_start": true,
+    "identified": true,
+    "length_table": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      1,
+      3,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "n": 4,
+    "n_mem": 3,
+    "n_recurrent_pairs": 6,
+    "rank": 4
+   },
+   {
+    "all_states_start": false,
+    "identified": false,
+    "length_table": [
+     [
+      3,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "n": 3,
+    "n_mem": 3,
+    "n_recurrent_pairs": 1,
+    "rank": 1,
+    "states_started": [
+     0
+    ]
+   },
+   {
+    "all_states_start": false,
+    "identified": false,
+    "length_table": [
+     [
+      3,
+      1,
+      3
+     ],
+     [
+      3,
+      2,
+      2
+     ],
+     [
+      2,
+      1,
+      1
+     ]
+    ],
+    "n": 3,
+    "n_mem": 3,
+    "n_recurrent_pairs": 1,
+    "rank": 1,
+    "states_started": [
+     0
+    ]
+   },
+   {
+    "all_states_start": false,
+    "identified": false,
+    "length_table": [
+     [
+      3,
+      3,
+      2
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      2,
+      2
+     ],
+     [
+      2,
+      1,
+      1
+     ]
+    ],
+    "n": 5,
+    "n_mem": 3,
+    "n_recurrent_pairs": 4,
+    "rank": 4,
+    "states_started": [
+     0,
+     1,
+     3,
+     4
+    ]
+   }
+  ],
+  "not_all_start": 3,
+  "rank_full_when_all_start": 103
+ },
+ "meta": {
+  "numba": true,
+  "numba_version": "0.68.1",
+  "numpy": "2.5.4",
+  "prime": 2147483647,
+  "python": "3.13.15",
+  "runs": 2000,
+  "seed": 20261114
+ }
+}

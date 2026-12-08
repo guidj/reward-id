@@ -1,0 +1,126 @@
+# AGENTS.md
+
+This file provides guidance to coding agents when working with code in this repository.
+
+## Project Overview
+
+Research codebase for **reward identification from aggregated observations in Markov reward processes**. Given a finite MRP observed only through windowed aggregates of rewards, the code measures which window-length rules identify the reward vector, how many windows are needed, and how noise affects recovery.
+
+## Research Context
+
+The research goal, main results, experiment campaign, open questions, and evaluation conventions are in `docs/research.md`. Read it before planning experiments or modifying the simulation code.
+
+## Development Commands
+
+### Environment Setup
+```sh
+uv sync                              # .venv with the package and its locked dependencies
+source .venv/bin/activate            # or prefix commands with: uv run
+```
+
+### Running
+```sh
+python -m reward_id                  # full pipeline: tests, 11 experiments, figures, numbers (~3 min with numba)
+python -m reward_id --quick          # smoke test, 10x fewer repetitions, results_quick/
+python -m reward_id --only exp1,exp2 # any subset of: tests,exp1,...,exp11,figures,numbers
+```
+
+### Testing
+```sh
+python -m reward_id --only tests     # 22 deterministic claim tests
+pytest tests/                        # same tests via pytest
+```
+
+### Verification
+```sh
+python -m reward_id.verify           # re-run everything and compare byte-for-byte with results/
+make verify                          # same via Makefile
+```
+
+### Makefile Targets
+```sh
+make all          # full pipeline
+make quick        # smoke test
+make test         # claim tests only
+make experiments  # all 11 experiments
+make figures      # regenerate figures from saved JSON
+make numbers      # regenerate LaTeX macros from saved JSON
+make verify       # byte-for-byte reproduction check
+```
+
+## High-Level Architecture
+
+### Core Library (`src/reward_id/`)
+
+| Module | Contents |
+|---|---|
+| `chains.py` | Chain constructors: rings, failure chain, sparse, dense, path, co-occurrence, periodic |
+| `structure.py` | Reachability, period, stationary distribution, $M_\tau$, primitivity exponent $T$, $p_t$ profile, Gram matrix $G_\tau$ |
+| `bounds.py` | Three sufficient-window counts (a)-(c) from Theorem 2, minimized over $t \ge T$ |
+| `rank.py` | Exact rank over $\mathbb{Q}$, incremental rank over $\mathrm{GF}(2^{31}-1)$, rank jumps |
+| `simulate.py` | Window samplers and identification-time kernels (optional numba acceleration) |
+| `exact.py` | Enumeration of positive-probability paths |
+| `io.py` | Repository paths, seeds (`SEED = 20261114`), JSON bookkeeping |
+| `cli.py` | `python -m reward_id`, with `--quick` and `--only` |
+| `figures.py` | JSON → `figures/fig_exp{1,2,3,4}.pdf` |
+| `numbers.py` | JSON → `results/numbers.tex`, `results/table_exp3.tex`; asserts qualitative claims before writing |
+| `verify.py` | Re-runs everything and compares with saved results |
+| `_numba.py` | Optional numba import with no-op fallback |
+
+### Experiments (`src/reward_id/experiments/`)
+
+Each experiment module has a `run(runs)` function and a `--runs` CLI flag. See `docs/research.md` for the full experiment table.
+
+| Module | Experiment |
+|---|---|
+| `exp1_failure_repair.py` | Failure chain: state rule, forced unit windows, i.i.d. lengths, fixed length |
+| `exp2_periodicity.py` | Ring rank, gcd criterion, near-periodic scaling |
+| `exp3_identification_time.py` | Six chains, lower bounds, sufficient counts, co-occurrence floor |
+| `exp4_noise.py` | Noisy aggregates, MSE prediction, Gram matrix validation |
+| `exp5_periodic_identification.py` | General periodic chains with multiple states per class |
+| `exp6_window_start_matrix.py` | Window-start matrix $R$, rank formula, state-rule irreducibility |
+| `exp7_multi_length_rules.py` | Multi-length rules, aggregated window-start graph |
+| `exp8_history_rules.py` | History-dependent rules with finite memory |
+| `exp9_direction_visibility.py` | Direction visibility via exact path enumeration |
+| `exp10_independent_times.py` | Lemma 1: every state at independently chosen times |
+| `exp11_bernoulli_tail.py` | Lemma 4: lower tail bound for dependent Bernoulli sums |
+
+### Tests (`tests/test_claims.py`)
+
+22 deterministic tests (fixed seeds) checking the paper's claims in exact or modular arithmetic. Every test is self-contained: the claim is stated in the test, not by reference to paper numbering.
+
+### Notebooks (`notebooks/`)
+
+Eleven Jupyter notebooks (`x01-` through `x11-`), each independently readable. They load results from `results/*.json` and produce tables and plots (via pandas DataFrames) without rerunning simulations.
+
+### Artifacts
+
+| Path | Contents |
+|---|---|
+| `results/*.json` | Experiment outputs with metadata |
+| `results/numbers.tex` | LaTeX macros for all numbers quoted in the paper |
+| `results/table_exp3.tex` | LaTeX table for experiment 3 |
+| `figures/fig_exp{1,2,3,4}.png` | Paper figures (committed); PDF versions generated by `figures.py` |
+| `site/index.html` | Self-contained local website with interactive visualizations of all 11 experiments |
+
+## Workflows
+
+### Planning Mode
+
+Whenever you create an implementation plan — whether requested explicitly or in response to any non-trivial task — write the plan to `agents/plans/yyyy-mm-dd-{plan-name}.md` before starting implementation.
+
+### Post-Change Verification
+
+After any code change that touches the library or experiments, run:
+```sh
+python -m reward_id --only tests     # claim tests pass
+python -m reward_id.verify           # saved results unchanged (if applicable)
+```
+
+## Coding Conventions
+
+- States are 0-based throughout the code.
+- All randomness uses `numpy.random.SeedSequence` keyed by `(SEED, experiment, configuration...)` so results are order-independent.
+- numba is optional: all random numbers are drawn by NumPy outside compiled kernels, so results are identical with or without numba.
+- The flat re-export in `__init__.py` means `import reward_id as ids` gives access to all public names (`ids.failure_chain`, `ids.rank_exact`, `ids.windows_rule`, etc.).
+- Refer to claims by their mathematical content, not by paper numbering (e.g. "the gcd criterion" not "Corollary 3").
